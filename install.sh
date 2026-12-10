@@ -2,7 +2,6 @@
 # Installs a VS Code-like editing setup into Herdr (herdr-app):
 #   - file-editor, editor-links, file-explorer, project-search, go-to-file
 #     from https://github.com/stefanoginella/herdr-powertools (Apache-2.0)
-#   - explorer-keys (this repo): the Ctrl+Shift+E toggle
 #   - the active personal layout and keys.json patched to use them
 # Existing mod folders are never overwritten. Safe to run again.
 # Env: HERDR_APP_HOME (default ~/.config/herdr-app), LAYOUT (default: the shown one),
@@ -10,7 +9,6 @@
 set -euo pipefail
 
 APP="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="https://github.com/stefanoginella/herdr-powertools.git"
 
 die() { echo "error: $*" >&2; exit 1; }
@@ -41,7 +39,6 @@ add_mod "$SRC/packages/file-editor/mods/editor-links" editor-links
 add_mod "$SRC/packages/file-explorer/mods/file-explorer" file-explorer
 add_mod "$SRC/packages/project-search/mods/project-search" project-search
 add_mod "$SRC/packages/go-to-file/mods/go-to-file" go-to-file
-add_mod "$HERE/mods/explorer-keys" explorer-keys
 
 APP="$APP" LAYOUT="${LAYOUT:-}" python3 - <<'PY'
 import json, os, platform, shutil, sys
@@ -105,12 +102,11 @@ if stack and find(root, "panel"):
     body = find(root, "work-body")
     column = body[1] if body and body[1] and body[1].get("type") == "column" else None
     if column is None:
-        print("warning: no column around 'work-body': add the search-keys and explorer-keys blocks by hand")
+        print("warning: no column around 'work-body': add the search-keys block by hand")
     else:
         for id, content in (
             ("search-keys", {"mod": "project-search", "props": {"keys": True, "show": {
                 "stack": "panel-body", "child": "search", "panel": "panel"}}}),
-            ("explorer-keys", {"mod": "explorer-keys"}),
         ):
             if not find(root, id):
                 column["children"].append({"id": id, "type": "block", "content": content, "size": {"px": 0}})
@@ -129,7 +125,7 @@ keys = load(kpath, {}) or {}
 kbefore = json.dumps(keys)
 
 # Asked for by name: these replace what the key did, and the old action moves if its new key is free.
-forced = {f"{m}-shift-e": "explorer-keys.toggle", f"{m}-shift-f": "project-search.toggle"}
+forced = {f"{m}-shift-e": "mod.open:go-to-file", f"{m}-shift-f": "project-search.toggle"}
 moves = {"pane.split:down": f"{m}-shift-d", "terminal.search": f"{m}-alt-f"}
 for section in ("global", "terminal"):
     table = keys.setdefault(section, {})
@@ -192,7 +188,7 @@ if json.dumps(keys) != kbefore:
 PY
 
 status=0
-for mod in file-editor editor-links file-explorer project-search go-to-file explorer-keys; do
+for mod in file-editor editor-links file-explorer project-search go-to-file; do
   if herdr-app check "$APP/mods/$mod" >/dev/null 2>&1; then
     echo "check passed: $mod"
   else

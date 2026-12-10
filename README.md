@@ -5,7 +5,7 @@ panel, project search, and Ctrl-click on `path:line` in a terminal.
 
 The editor, Files, Search and Go to File mods are
 [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) (Apache-2.0), fetched
-at install time. This repo adds the wiring: `explorer-keys` (the Files toggle), the layout
+at install time. This repo adds the wiring: the layout
 patch and the key bindings.
 
 ## Install
@@ -26,8 +26,8 @@ again changes nothing.
 
 Paste to an agent running inside Herdr:
 
-> Clone https://github.com/dongmin-bear/herdr-editor-kit, read its `install.sh` and
-> `mods/explorer-keys/main.js`, tell me what it will change in `~/.config/herdr-app`, then run
+> Clone https://github.com/dongmin-bear/herdr-editor-kit, read its `install.sh`,
+> tell me what it will change in `~/.config/herdr-app`, then run
 > `./install.sh` and report its output. Keep my current layout.
 
 ## Keys
@@ -37,7 +37,7 @@ On macOS read `cmd` for `ctrl` (replace is `cmd-alt-f`).
 | Key | Where | Does |
 |---|---|---|
 | Ctrl-click `path:line[:col]` | terminal | open the file at that line in the tab's editor, focused |
-| `ctrl-shift-e` | anywhere | show / hide the Files panel |
+| `ctrl-shift-e` | anywhere | Go to File: find a file by name and open it in the editor |
 | `ctrl-shift-f` | anywhere | show / hide project search (from the editor: search the selection) |
 | `f4` / `shift-f4` | anywhere | next / previous search result |
 | `ctrl-p` | editor | Go to File |
@@ -63,4 +63,4 @@ are set up.
 ## Remove
 
 Restore the `.before-editor-kit` copies of the layout and `keys.json`, and delete
-`~/.config/herdr-app/mods/explorer-keys` (and the powertools mods if you don't want them).
+the powertools mods under `~/.config/herdr-app/mods` if you do not want them.
